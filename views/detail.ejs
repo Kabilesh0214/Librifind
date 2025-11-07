@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div>
+    <form action="/save" method="post" id="input-form">
+      <img src="<%= coverSource %>" alt="" height="350px">
+      <input name="cover" value="<%= coverSource %>" hidden>
+
+      <p>Book name: <%= title %></p>
+      <input type="text" name="title" id="" value="<%= title %>" hidden>
+
+      <p name="authorName">Author name: <%= authorName %></p>
+      <input type="text" id="" name="authorName" value="<%= authorName %>" hidden>
+
+      <p>Published year: <%= publishedYear %></p>
+      <input type="text" id="" name="publishedYear" value="<%= publishedYear %>" hidden>
+
+      <p>Notes <textarea name="notes"></textarea></p>
+      <p id="notes-error"></p>
+
+      
+      <pre>Rating : <button type="button" class="transparent" onclick="check(1)"><span class="fa fa-star star1"></span></button><button type="button" class="transparent" onclick="check(2)"><span class="fa fa-star star2"></span></button><button type="button" class="transparent" onclick="check(3)"><span class="fa fa-star star3"></span></button><button type="button" class="transparent" onclick="check(4)"><span class="fa fa-star star4"></span></button><button type="button" class="transparent" onclick="check(5)"><span class="fa fa-star star5"></span></button></pre>
+      <input type="text" id="hiddenRating" hidden name="rating">
+      <p id="rating-error" name="rating"></p>
+
+      <button onclick="checkData(event);">Save</button>
+    </form>
+     <form action="/cancel" method="get"><button type="submit">Cancel</button></form>
+  </div>
+  <script>
+    function check(number) {
+       document.querySelectorAll(`.checked`).forEach(star => {
+        star.classList.remove('checked')});
+      for (let i = 1; i <= number; i++) {
+        document.querySelector(`.star${i}`).classList.add("checked");
+      }
+    }
+    function checkData(event) {
+      event.preventDefault();
+      let isValid = true;
+      document.querySelector("#rating-error").innerHTML = "";
+      document.querySelector("#notes-error").innerHTML = "";
+
+      if(!document.querySelectorAll(".checked").length) {
+        isValid = false;
+        document.querySelector("#rating-error").innerHTML = "Please give the rating";
+      }
+      if(document.querySelector("textarea").value.length < 5){
+        isValid = false;
+        document.querySelector("#notes-error").innerHTML = "Please fill the notes";
+      }
+      if(isValid) {
+        document.querySelector("#hiddenRating").value = document.querySelectorAll(".checked").length;
+        document.querySelector("#input-form").submit();
+      }
+    }
+  </script>
+</body>
+</html>

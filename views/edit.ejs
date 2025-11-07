@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <img src="<%= bookDetail.cover %>" alt="">
+  <h4>Title: <%= bookDetail.book_name %></h4>
+  <p>Published year: <%= bookDetail.published_year %></p>
+  <p>Author: <%= bookDetail.author_name %></p>
+  <p hidden><%= bookDetail.rating %></p>
+  <p>Date added: <%= dateAdded %></p>
+  <pre>Rating : <button type="button" class="transparent" onclick="check(1)"><span class="fa fa-star star1"></span></button><button type="button" class="transparent" onclick="check(2)"><span class="fa fa-star star2"></span></button><button type="button" class="transparent" onclick="check(3)"><span class="fa fa-star star3"></span></button><button type="button" class="transparent" onclick="check(4)"><span class="fa fa-star star4"></span></button><button type="button" class="transparent" onclick="check(5)"><span class="fa fa-star star5"></span></button></pre>
+  <input type="text" id="hiddenRating" hidden name="rating">
+  <p id="rating-error" name="rating"></p>
+  <p>Notes: <textarea><%= bookDetail.notes %></textarea></p>
+</body>
+</html>

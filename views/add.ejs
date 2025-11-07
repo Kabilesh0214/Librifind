@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add book</title>
+</head>
+<body>
+  <form action="/search" method="post" id="searchForm">
+    <input type="text" placeholder="Search books here🔎" name="searchKeyword" value="<%= searchKeyword %>" id="searchInput" autofocus>
+    <% if (error) { %>
+    <p><%= error %></p>
+    <% } else { %>
+    <% searchBookDetails.forEach((book, index) =>{ %>
+  </form>
+  <form action="/detail?cover=<%= encodeURIComponent(book.book_cover ) %>&name=<%= encodeURIComponent(book.book_name) %>&authorname=<%= encodeURIComponent(book.author_name) %>&year=<%= encodeURIComponent(book.published_year) %>" method="post">
+    <button style="background-color: rgba(26, 76, 36, 0.472);">
+      <div>
+        <img src="<%= book.book_cover %>" alt="" height="125px" width="100px">
+        <p>Book name: <%= book.book_name %></p>
+        <p>Author name: <%= book.author_name %></p>
+        <p>Published year: <%= book.published_year %></p>
+      </div>
+    </button>
+  </form>
+  <% }); %>
+  <% } %>
+ 
+  <script>
+    const input = document.getElementById("searchInput");
+    const form = document.getElementById("searchForm");
+
+    input.addEventListener("input", () => {
+      form.submit();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+    input.focus();
+    const length = input.value.length;
+    input.setSelectionRange(length, length); 
+  });
+  </script>
+</body>
+</html>

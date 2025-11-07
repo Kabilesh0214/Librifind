@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LibriFind</title>
+</head>
+<body>
+  <form action="/addbook" method="get"><button>Add book</button></form>
+  <% bookDetails.forEach((element, index) => { %>
+    <div>
+      <form action="/getdetails/<%= bookDetails[index].id %>">
+        <button>
+          <img src="<%= bookDetails[index].cover %>">
+          <h3>title: <%= bookDetails[index].book_name %></h3>
+          <p>Date added: <%= String( bookDetails[index].date_added ).slice(4,16) %></p>
+        </button>
+      </form>
+    </div>
+   <% }); %>
+  </div>
+</body>
+</html>
